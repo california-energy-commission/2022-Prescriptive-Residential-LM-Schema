@@ -1018,7 +1018,11 @@ End If</xsd:documentation>
                            <xsd:documentation source="FieldText">Required Minimum DC Power Rating (Watts)</xsd:documentation>
                            <xsd:documentation source="CalculationsAndRules">Calculated field:  
 If Section_J IsPresent
+If Bpv01c_RequiredLT1_8kW == 1
+result = 0
+Else
 result = Pv09_PV_MinSizeSARA x 1000
+End If
 End If</xsd:documentation>
                         </xsd:annotation>
                      </xsd:element>
