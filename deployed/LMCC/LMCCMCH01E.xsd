@@ -11217,9 +11217,7 @@ result - H00b_HvacSystemCount;</xsd:documentation>
                                        <xsd:element name="Hexhaust02_NotApplicableMessage">
                                           <xsd:annotation>
                                              <xsd:documentation source="FieldText">Qty</xsd:documentation>
-                                             <xsd:documentation source="CalculationsAndRules">If Hexhaust07_HeatRecoveryExemptions != NoExemptApply
-result = BlankGrayedOut
-End If</xsd:documentation>
+                                             <xsd:documentation source="CalculationsAndRules"/>
                                           </xsd:annotation>
                                           <xsd:simpleType>
                                              <xsd:restriction base="comp:NotApplicableMessage">
@@ -11238,9 +11236,7 @@ End If</xsd:documentation>
                                        <xsd:element name="Hexhaust03_NotApplicableMessage">
                                           <xsd:annotation>
                                              <xsd:documentation source="FieldText">Hours of Operation per Year</xsd:documentation>
-                                             <xsd:documentation source="CalculationsAndRules">If Hexhaust07_HeatRecoveryExemptions != NoExemptApply
-result = BlankGrayedOut
-End If</xsd:documentation>
+                                             <xsd:documentation source="CalculationsAndRules"/>
                                           </xsd:annotation>
                                           <xsd:simpleType>
                                              <xsd:restriction base="comp:NotApplicableMessage">
@@ -11297,7 +11293,7 @@ End If</xsd:documentation>
                                                 <d:t24refnolink/>170.2(c)4O</xsd:documentation>
                                              <xsd:documentation source="CalculationsAndRules">Calculated field: This choice has the logic for Hexhaust03_HeatRecoveryHours == LT8000Hrs
  
-If Hexhaust03_HeatRecoveryHours == LT8000Hrs
+If Hexhaust03_HeatRecoveryHours == LT8000Hrs and Hexhaust07_HeatRecoveryExemptions == NoExemptApply
 If Hexhaust06_OutdoorAirflowPct LT 20%
 result = HeatCoolNotRequired
 Else If Hexhaust06_OutdoorAirflowPct GTE 20% And LT 30%
@@ -11306,12 +11302,6 @@ result = HeatCoolNotRequired
 Else If A02_ClimateZoneNumber == 1
 If Hexhaust04_AirflowDesignRate LT 15000
 result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
@@ -11319,24 +11309,12 @@ End If
 Else If A02_ClimateZoneNumber == 2
 If Hexhaust04_AirflowDesignRate LT 20000
 result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
 
 Else If A02_ClimateZoneNumber == 11, 12, 13, 14, 15, Or 16
 If Hexhaust04_AirflowDesignRate LT 18500
-result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
 result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
@@ -11349,24 +11327,12 @@ result = HeatCoolNotRequired
 Else If A02_ClimateZoneNumber == 1
 If Hexhaust04_AirflowDesignRate LT 13000
 result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
 
 Else If A02_ClimateZoneNumber == 2, 11, 12, 13, 14, 15, Or 16
 If Hexhaust04_AirflowDesignRate LT 15000
-result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
 result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
@@ -11379,12 +11345,6 @@ result = HeatCoolNotRequired
 Else If A02_ClimateZoneNumber == 1, 11, 12, 13, 14, 15, Or 16
 If Hexhaust04_AirflowDesignRate LT 10000
 result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
@@ -11392,24 +11352,12 @@ End If
 Else If A02_ClimateZoneNumber == 2
 If Hexhaust04_AirflowDesignRate LT 12000
 result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
 
 Else If A02_ClimateZoneNumber == 10
 If Hexhaust04_AirflowDesignRate LT 22000
-result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
 result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
@@ -11422,24 +11370,12 @@ result = HeatCoolNotRequired
 Else If A02_ClimateZoneNumber == 1
 If Hexhaust04_AirflowDesignRate LT 9000
 result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
 
 Else If A02_ClimateZoneNumber == 2 
 If Hexhaust04_AirflowDesignRate LT 10000
-result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
 result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
@@ -11448,12 +11384,6 @@ End If
 Else If A02_ClimateZoneNumber == 4 
 If Hexhaust04_AirflowDesignRate LT 18500
 result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
@@ -11461,24 +11391,12 @@ End If
 Else If A02_ClimateZoneNumber == 10
 If Hexhaust04_AirflowDesignRate LT 17000
 result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
 
 Else If A02_ClimateZoneNumber == 11, 12, 13, 14, 15 Or 16
 If Hexhaust04_AirflowDesignRate LT 8000
-result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
 result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
@@ -11491,24 +11409,12 @@ result = HeatCoolNotRequired
 Else If A02_ClimateZoneNumber == 1 11, 12, 13, 14, 15, Or 16
 If Hexhaust04_AirflowDesignRate LT 7000
 result = HeatCoolNotRequired
-Else  If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
 
 Else If A02_ClimateZoneNumber == 2
 If Hexhaust04_AirflowDesignRate LT 7500
-result = HeatCoolNotRequired
-Else  If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
 result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
@@ -11517,24 +11423,12 @@ End If
 Else If A02_ClimateZoneNumber == 9
 If Hexhaust04_AirflowDesignRate LT 20000
 result = HeatCoolNotRequired
-Else  If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
 
 Else If A02_ClimateZoneNumber == 10
 If Hexhaust04_AirflowDesignRate LT 1500
-result = HeatCoolNotRequired
-Else  If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
 result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
@@ -11547,24 +11441,12 @@ result = HeatCoolNotRequired
 Else If A02_ClimateZoneNumber == 1 
 If Hexhaust04_AirflowDesignRate LT 6500
 result = HeatCoolNotRequired
-Else  If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
 
 Else If A02_ClimateZoneNumber == 2
 If Hexhaust04_AirflowDesignRate LT 7000
-result = HeatCoolNotRequired
-Else  If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
 result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
@@ -11573,24 +11455,12 @@ End If
 Else If A02_ClimateZoneNumber == 4
 If Hexhaust04_AirflowDesignRate LT 15000
 result = HeatCoolNotRequired
-Else  If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
 
 Else If A02_ClimateZoneNumber == 9
 If Hexhaust04_AirflowDesignRate LT 17000
-result = HeatCoolNotRequired
-Else  If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
 result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
@@ -11599,24 +11469,12 @@ End If
 Else If A02_ClimateZoneNumber == 10
 If Hexhaust04_AirflowDesignRate LT 14000
 result = HeatCoolNotRequired
-Else  If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
  
 Else If A02_ClimateZoneNumber == 11, 12, 13, 14, 15, Or 16
 If Hexhaust04_AirflowDesignRate LT 5000
-result = HeatCoolNotRequired
-Else  If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
 result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
@@ -11628,24 +11486,12 @@ result = HeatCoolNotRequired
 Else If A02_ClimateZoneNumber == 1 
 If Hexhaust04_AirflowDesignRate LT 4500
 result = HeatCoolNotRequired
-Else  If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
 
 Else If A02_ClimateZoneNumber == 2
 If Hexhaust04_AirflowDesignRate LT 6500
-result = HeatCoolNotRequired
-Else  If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
 result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
@@ -11654,24 +11500,12 @@ End If
 Else If A02_ClimateZoneNumber == 4
 If Hexhaust04_AirflowDesignRate LT 14000
 result = HeatCoolNotRequired
-Else  If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
 
 Else If A02_ClimateZoneNumber == 9
 If Hexhaust04_AirflowDesignRate LT 15000
-result = HeatCoolNotRequired
-Else  If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
 result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
@@ -11680,12 +11514,6 @@ End If
 Else If A02_ClimateZoneNumber == 10
 If Hexhaust04_AirflowDesignRate LT 13000
 result = HeatCoolNotRequired
-Else  If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
@@ -11693,15 +11521,17 @@ End If
 Else If A02_ClimateZoneNumber == 11, 12, 13, 14, 15, Or 16
 If Hexhaust04_AirflowDesignRate LT 2000
 result = HeatCoolNotRequired
-Else  If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
+End If
+Else If Hexhaust07_HeatRecoveryExemptions != NoExemptApply                                             
+   If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
+      result = CoolOnlyRequired
+   Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
+      result = HeatOnlyRequired
+   Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
+      result = HeatCoolNotRequired
 End If
 End If</xsd:documentation>
                                           </xsd:annotation>
@@ -11712,18 +11542,12 @@ End If</xsd:documentation>
                                                 <d:t24refnolink/>140.4(q) &amp;amp; 
                                                 <d:t24refnolink/>170.2(c)4O</xsd:documentation>
                                              <xsd:documentation source="CalculationsAndRules">Calculated field:  This choice has the logic for Hexhaust03_HeatRecoveryHours == GTE8000Hrs
- If Hexhaust03_HeatRecoveryHours == GTE8000Hrs  
+If Hexhaust03_HeatRecoveryHours == GTE8000Hrs and Hexhaust07_HeatRecoveryExemptions == NoExemptApply
 If Hexhaust06_OutdoorAirflowPct LT 20%
 If A02_ClimateZoneNumber  == 3, 4, 5, 6, 7, 8, Or 9
 result = HeatCoolNotRequired
 Else If A02_ClimateZoneNumber == 1,2, 13, 14, 15, Or 16
 If Hexhaust04_AirflowDesignRate LT 10000
-result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
 result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
@@ -11732,24 +11556,12 @@ End If
 Else If A02_ClimateZoneNumber == 10, 11 
 If Hexhaust04_AirflowDesignRate LT 40000
 result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
 
 Else If A02_ClimateZoneNumber == 12 
 If Hexhaust04_AirflowDesignRate LT 20000
-result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
 result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
@@ -11762,24 +11574,12 @@ result = HeatCoolNotRequired
 Else If A02_ClimateZoneNumber == 1 
 If Hexhaust04_AirflowDesignRate LT 2000
 result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
 
 Else If A02_ClimateZoneNumber == 2, 11, 12, 13, 14, 15, Or 16
 If Hexhaust04_AirflowDesignRate LT 5000
-result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
 result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
@@ -11788,12 +11588,6 @@ End If
 Else If A02_ClimateZoneNumber == 3
 If Hexhaust04_AirflowDesignRate LT 13000
 result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
@@ -11801,24 +11595,12 @@ End If
 Else If A02_ClimateZoneNumber == 4, Or 5
 If Hexhaust04_AirflowDesignRate LT 9000
 result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
 
 Else If A02_ClimateZoneNumber == 10 Or 11
 If Hexhaust04_AirflowDesignRate LT 15000
-result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
 result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
@@ -11831,24 +11613,12 @@ result = HeatCoolNotRequired
 Else If A02_ClimateZoneNumber == 1
 If Hexhaust04_AirflowDesignRate LT 2000
 result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
 
 Else If A02_ClimateZoneNumber == 2, 13, 14, 15, Or 16
 If Hexhaust04_AirflowDesignRate LT 3000
-result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
 result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
@@ -11857,24 +11627,12 @@ End If
 Else If A02_ClimateZoneNumber == 3
 If Hexhaust04_AirflowDesignRate LT 10000
 result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
 
 Else If A02_ClimateZoneNumber == 4, Or 5
 If Hexhaust04_AirflowDesignRate LT 6500
-result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
 result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
@@ -11883,24 +11641,12 @@ End If
 Else If A02_ClimateZoneNumber ==  9
 If Hexhaust04_AirflowDesignRate LT 15000
 result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
 
 Else If A02_ClimateZoneNumber ==  10 Or 11
 If Hexhaust04_AirflowDesignRate LT 7500
-result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
 result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
@@ -11913,24 +11659,12 @@ result = HeatCoolNotRequired
 Else If A02_ClimateZoneNumber == 1,2, 12, 13, 14, 15, Or 16
 If Hexhaust04_AirflowDesignRate LT 2000
 result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
 
 Else If A02_ClimateZoneNumber == 3
 If Hexhaust04_AirflowDesignRate LT 8000
-result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
 result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
@@ -11939,24 +11673,12 @@ End If
 Else If A02_ClimateZoneNumber == 4, 5,10, Or 11
 If Hexhaust04_AirflowDesignRate LT 6000
 result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
 
 Else If A02_ClimateZoneNumber == 9
 If Hexhaust04_AirflowDesignRate LT 12000
-result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
 result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
@@ -11970,24 +11692,12 @@ result = HeatCoolNotRequired
 Else If A02_ClimateZoneNumber == 1,2, 12, 13, 14, 15, Or 16
 If Hexhaust04_AirflowDesignRate LT 2000
 result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
 
 Else If A02_ClimateZoneNumber == 3
 If Hexhaust04_AirflowDesignRate LT 7000
-result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
 result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
@@ -11996,24 +11706,12 @@ End If
 Else If A02_ClimateZoneNumber == 4, Or 5
 If Hexhaust04_AirflowDesignRate LT 6000
 result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
 
 Else If A02_ClimateZoneNumber == 10, Or 11
 If Hexhaust04_AirflowDesignRate LT 5000
-result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
 result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
@@ -12022,24 +11720,12 @@ End If
 Else If A02_ClimateZoneNumber == 8
 If Hexhaust04_AirflowDesignRate LT 20000
 result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
 
 Else If A02_ClimateZoneNumber == 9
 If Hexhaust04_AirflowDesignRate LT 10000
-result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
 result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
@@ -12051,24 +11737,12 @@ result = HeatCoolNotRequired
 Else If A02_ClimateZoneNumber == 1,2, 12, 13, 14, 15, Or 16
 If Hexhaust04_AirflowDesignRate LT 2000
 result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
 
 Else If A02_ClimateZoneNumber == 3, 4, Or 5
 If Hexhaust04_AirflowDesignRate LT 6000
-result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
 result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
@@ -12077,12 +11751,6 @@ End If
 Else If A02_ClimateZoneNumber == 10, Or 11
 If Hexhaust04_AirflowDesignRate LT 4000
 result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
@@ -12090,24 +11758,12 @@ End If
 Else If A02_ClimateZoneNumber == 8
 If Hexhaust04_AirflowDesignRate LT 18000
 result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
 
 Else If A02_ClimateZoneNumber == 9
 If Hexhaust04_AirflowDesignRate LT 9000
-result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
 result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
@@ -12119,24 +11775,12 @@ result = HeatCoolNotRequired
 Else If A02_ClimateZoneNumber == 1,2, 12, 13, 14, 15, Or 16
 If Hexhaust04_AirflowDesignRate LT 2000
 result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
 
 Else If A02_ClimateZoneNumber == 3
 If Hexhaust04_AirflowDesignRate LT 6000
-result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
 result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
@@ -12145,24 +11789,12 @@ End If
 Else If A02_ClimateZoneNumber == 4, Or 5
 If Hexhaust04_AirflowDesignRate LT 5000
 result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
 
 Else If A02_ClimateZoneNumber == 10, Or 11
 If Hexhaust04_AirflowDesignRate LT 3000
-result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
 result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
@@ -12171,24 +11803,12 @@ End If
 Else If A02_ClimateZoneNumber == 8
 If Hexhaust04_AirflowDesignRate LT 15000
 result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
 
 Else If A02_ClimateZoneNumber == 9
 If Hexhaust04_AirflowDesignRate LT 8000
-result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
 result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
@@ -12200,24 +11820,12 @@ result = HeatCoolNotRequired
 Else If A02_ClimateZoneNumber == 1,2, 12, 13, 14, 15, Or 16
 If Hexhaust04_AirflowDesignRate LT 2000
 result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
 
 Else If A02_ClimateZoneNumber == 3
 If Hexhaust04_AirflowDesignRate LT 6000
-result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
 result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
@@ -12226,24 +11834,12 @@ End If
 Else If A02_ClimateZoneNumber == 4, Or 5
 If Hexhaust04_AirflowDesignRate LT 5000
 result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
 
 Else If A02_ClimateZoneNumber == 10, Or 11
 If Hexhaust04_AirflowDesignRate LT 3000
-result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
 result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
@@ -12252,12 +11848,6 @@ End If
 Else If A02_ClimateZoneNumber == 8
 If Hexhaust04_AirflowDesignRate LT 12000
 result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
@@ -12265,16 +11855,18 @@ End If
 Else If A02_ClimateZoneNumber == 9
 If Hexhaust04_AirflowDesignRate LT 7000
 result = HeatCoolNotRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
-result = CoolOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
-result = HeatOnlyRequired
-Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
-result = HeatCoolNotRequired
 Else
 result = HeatCoolRequired
 End If
  
+End If
+Else If Hexhaust07_HeatRecoveryExemptions != NoExemptApply                                             
+   If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
+      result = CoolOnlyRequired
+   Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
+      result = HeatOnlyRequired
+   Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
+      result = HeatCoolNotRequired
 End If
 End If</xsd:documentation>
                                           </xsd:annotation>
@@ -12284,9 +11876,7 @@ End If</xsd:documentation>
                                              <xsd:documentation source="FieldText">Exhaust Air Heat Recovery 
                                                 <d:t24refnolink/>140.4(q) &amp;amp; 
                                                 <d:t24refnolink/>170.2(c)4O</xsd:documentation>
-                                             <xsd:documentation source="CalculationsAndRules">If Hexhaust07_HeatRecoveryExemptions != NoExemptApply
-result = BlankGrayedOut
-End If</xsd:documentation>
+                                             <xsd:documentation source="CalculationsAndRules"/>
                                           </xsd:annotation>
                                           <xsd:simpleType>
                                              <xsd:restriction base="comp:NotApplicableMessage">
