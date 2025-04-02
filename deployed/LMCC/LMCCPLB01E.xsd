@@ -880,6 +880,9 @@ And
 (in rows where  F14_NotApplicableMessage And F15_NotApplicableMessage NotPresent, 
 If F14_StandbyLoss LTE F15_StandbyLossMaxAllowed 
 Or F14_WaterHeaterStandbyLossFraction LTE F15_StandbyLossMaxAllowedFraction )
+And
+If F21_SchoolHeatPumpWH == ReqYes Then
+F08_WaterHeaterType == NonNEEAIndividualHeatPumpWH or NEEAIndividualHeatPumpWH or CentralHeatPumpWH
 result = true display term Yes; 
 Else result = false display term No
 End If
@@ -893,6 +896,9 @@ And
 (in rows where  F14_NotApplicableMessage And F15_NotApplicableMessage NotPresent, 
 F14_StandbyLoss LTE F15_StandbyLossMaxAllowed 
 Or F14_WaterHeaterStandbyLossFraction LTE F15_StandbyLossMaxAllowedFraction )
+And
+If F21_SchoolHeatPumpWH == ReqYes Then
+F08_WaterHeaterType == NonNEEAIndividualHeatPumpWH or NEEAIndividualHeatPumpWH or CentralHeatPumpWH
 result = true display term Yes; 
 Else result = false display term No
 End If

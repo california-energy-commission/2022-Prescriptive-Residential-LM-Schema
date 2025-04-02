@@ -3218,6 +3218,8 @@ Or If F03_VariableRefrigerantFlow == AirCooledHP_VRF, GroundSourceVRF, GroundWat
 Or If F03VRFHeatRecovery_VariableRefrigerantFlow == AirCooledHP_VRF, GroundSourceVRF, GroundWaterSourceVRF Or WaterSourceVRF 
  
 Or If F02_HvacSystemType == DedicatedOAS And F03_EquipmentDOAS != DOAS
+
+Or If F03_RoomAC_HP == RoomACHP_Louvers or RoomACHP_NoLouvers
 user input in this field is required; 
  
 Else result = BlankGrayedOut stored in the NotApplicableMessage and field is blank and grayed out
@@ -3262,6 +3264,8 @@ Or If F03_VariableRefrigerantFlow == AirCooledHP_VRF, GroundSourceVRF, GroundWat
 Or If F03VRFHeatRecovery_VariableRefrigerantFlow == AirCooledHP_VRF, GroundSourceVRF, GroundWaterSourceVRF Or WaterSourceVRF 
  
 Or If F02_HvacSystemType == DedicatedOAS And F03_EquipmentDOAS != DOAS
+
+Or If F03_RoomAC_HP == RoomACHP_Louvers or RoomACHP_NoLouvers
  
 user input in this field is required; 
  
@@ -3308,6 +3312,7 @@ Or If F03_PTAC_PTHP == NewSpacePTHP Or ReplacementsPTHP Or If F03_SPV_ACHP == SP
 Or If F03_VariableRefrigerantFlow == AirCooledHP_VRF, GroundSourceVRF, GroundWaterSourceVRF Or WaterSourceVRF 
 Or If F03VRFHeatRecovery_VariableRefrigerantFlow == AirCooledHP_VRF, GroundSourceVRF, GroundWaterSourceVRF Or WaterSourceVRF 
 Or If F02_HvacSystemType == DedicatedOAS And F03_EquipmentDOAS != DOAS
+Or If F03_RoomAC_HP == RoomACHP_Louvers or RoomACHP_NoLouvers
 user input in this field is required; 
 Else result = BlankGrayedOut stored in teh NotApplicableMessage and field is blank and grayed out
 End If</xsd:documentation>

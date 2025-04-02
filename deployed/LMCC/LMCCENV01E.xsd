@@ -8823,7 +8823,7 @@ LTE0_031 display term
 End If 
  
 Else If G06_RoofProductType != MetalBdgRoof 
-If A03_ClimateZoneNumber == 8 list: 
+If A03_ClimateZoneNumber == 6 or 7 or 8 list: 
 LTE0_037 display term 
                                                                   <d:lte/>0.037, 
 0_0371To0_039 display term 0.0371-0.039, 

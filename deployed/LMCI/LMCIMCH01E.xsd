@@ -1340,6 +1340,28 @@ End If</xsd:documentation>
                                                                </xsd:appinfo>
                                                             </xsd:annotation>
                                                          </xsd:element>
+                                                         <xsd:element name="Dry09cc_EfficiencyEER2" type="hvac:EfficiencySCOP">
+                                                            <xsd:annotation>
+                                                               <xsd:documentation source="FieldText">Efficiency</xsd:documentation>
+                                                               <xsd:documentation source="CalculationsAndRules">If CC-MCH parent and Fa09_EfficiencySEER2_EER2 IsPresent
+result = CC-MCH Fa09_EfficiencySEER2_EER2 result1
+End If</xsd:documentation>
+                                                               <xsd:appinfo source="CIsrc">
+                                                                  <dtyp:srcSchema form="CCMCH01E" usage="copy">Fa09_EfficiencySEER2_EER2 result1</dtyp:srcSchema>
+                                                               </xsd:appinfo>
+                                                            </xsd:annotation>
+                                                         </xsd:element>
+                                                         <xsd:element name="Dry09cc_EfficiencySEER2" type="hvac:EfficiencySCOP">
+                                                            <xsd:annotation>
+                                                               <xsd:documentation source="FieldText">Efficiency</xsd:documentation>
+                                                               <xsd:documentation source="CalculationsAndRules">If CC-MCH parent and Fa09_EfficiencySEER2_EER2 IsPresent
+result = CC-MCH Fa09_EfficiencySEER2_EER2 result2
+End If</xsd:documentation>
+                                                               <xsd:appinfo source="CIsrc">
+                                                                  <dtyp:srcSchema form="CCMCH01E" usage="copy">Fa09_EfficiencySEER2_EER2 result2</dtyp:srcSchema>
+                                                               </xsd:appinfo>
+                                                            </xsd:annotation>
+                                                         </xsd:element>
                                                          <xsd:element name="Dry09cc_EfficiencyEER" type="hvac:EfficiencyEER">
                                                             <xsd:annotation>
                                                                <xsd:documentation source="FieldText">Efficiency</xsd:documentation>
@@ -1449,6 +1471,30 @@ End If</xsd:documentation>
                                                                <xsd:documentation source="CalculationsAndRules">If Dry09cc_EfficiencySEER IsPresent
 If Dry01_InstalledSameAsCC == true
 result = Dry09cc_EfficiencySEER but user can change value
+Else If Dry01_InstalledSameAsCC == false
+User input
+End if
+End If</xsd:documentation>
+                                                            </xsd:annotation>
+                                                         </xsd:element>
+                                                         <xsd:element name="Dry09_EfficiencyEER2" type="hvac:EfficiencyEER2">
+                                                            <xsd:annotation>
+                                                               <xsd:documentation source="FieldText">Efficiency</xsd:documentation>
+                                                               <xsd:documentation source="CalculationsAndRules">If Dry09cc_EfficiencyEER2 IsPresent
+If Dry01_InstalledSameAsCC == true
+result = Dry09cc_EfficiencyEER2 but user can change value
+Else If Dry01_InstalledSameAsCC == false
+User input
+End if
+End If</xsd:documentation>
+                                                            </xsd:annotation>
+                                                         </xsd:element>
+                                                         <xsd:element name="Dry09_EfficiencySEER2" type="hvac:EfficiencySEER2">
+                                                            <xsd:annotation>
+                                                               <xsd:documentation source="FieldText">Efficiency</xsd:documentation>
+                                                               <xsd:documentation source="CalculationsAndRules">If Dry09cc_EfficiencySEER2 IsPresent
+If Dry01_InstalledSameAsCC == true
+result = Dry09cc_EfficiencySEER2 but user can change value
 Else If Dry01_InstalledSameAsCC == false
 User input
 End if
@@ -6573,9 +6619,7 @@ End If</xsd:documentation>
                                                             <xsd:annotation>
                                                                <xsd:documentation source="FieldText">Type Of Heat Recovery Rating</xsd:documentation>
                                                                <xsd:documentation source="CalculationsAndRules">If Exhaust03cc_NotApplicableMessage IsPresent
- If Exhaust01_InstalledSameAsCC == true
 result = Exhaust03cc_NotApplicableMessage
-End If
 End If</xsd:documentation>
                                                             </xsd:annotation>
                                                             <xsd:simpleType>
@@ -7277,24 +7321,18 @@ result = Hfei03_NotApplicableMessage</xsd:documentation>
                                                       <xsd:documentation source="FieldText">FEI</xsd:documentation>
                                                       <xsd:documentation source="CalculationsAndRules">If Fei01_InMyScope == true
 If Fei01_InstalledSameAsCC == true
-If Fei03cc_FanEnergyIndex IsPresent
 result = Fei03cc_FanEnergyIndex
 Else If Fei01_InstalledSameAsCC == false
-user input</xsd:documentation>
+user input
+End If
+End If</xsd:documentation>
                                                    </xsd:annotation>
                                                 </xsd:element>
                                                 <xsd:element name="Fei04_NotApplicableMessage">
                                                    <xsd:annotation>
                                                       <xsd:documentation source="FieldText">FEI</xsd:documentation>
-                                                      <xsd:documentation source="CalculationsAndRules">If Fei01_InMyScope == false
+                                                      <xsd:documentation source="CalculationsAndRules">If Fei01_InMyScope == false or Fei04cc_NotApplicableMessage IsPresent
 result = BlankGrayedOut
-Else If Fei03cc_FanEnergyIndexException IsPresent
-If Fei01_InstalledSameAsCC == true
-result = Fei03cc_FanEnergyIndexException 
-End if
-Else If Fei03_FanEnergyIndexException != NoneApplyFEI
-result = BlankGrayedOut
-
 End If</xsd:documentation>
                                                    </xsd:annotation>
                                                    <xsd:simpleType>
