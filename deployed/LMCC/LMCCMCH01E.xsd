@@ -4970,7 +4970,7 @@ End If</xsd:documentation>
                                              <xsd:documentation source="CalculationsAndRules">If Fa04_EfficiencyType == ThermalEfficiency use this choice to store user input of design ThermalEfficiency value</xsd:documentation>
                                           </xsd:annotation>
                                        </xsd:element>
-                                       <xsd:element name="Fa06_EER" type="hvac:EfficiencyEER">
+                                       <xsd:element name="Fa06_EfficiencyEER" type="hvac:EfficiencyEER">
                                           <xsd:annotation>
                                              <xsd:documentation source="FieldText">Design Efficiency</xsd:documentation>
                                              <xsd:documentation source="CalculationsAndRules">If Fa04_EfficiencyType == EER use this choice to store user input of design EER value</xsd:documentation>
