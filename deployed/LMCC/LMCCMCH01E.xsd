@@ -4598,6 +4598,9 @@ result =ThermalEfficiency;
 Else result = AFUE;
 End If
  
+case RoomAC_HP: 
+result = EER; 
+
 End Switch
 End If</xsd:documentation>
                                              <xsd:appinfo source="displayterm">
@@ -4610,6 +4613,7 @@ End If</xsd:documentation>
                                                 <xsd:enumeration value="AFUE"/>
                                                 <xsd:enumeration value="CombustionEfficiency"/>
                                                 <xsd:enumeration value="COP"/>
+                                                <xsd:enumeration value="EER"/>
                                                 <xsd:enumeration value="HSPF"/>
                                                 <xsd:enumeration value="HSPF2"/>
                                                 <xsd:enumeration value="ThermalEfficiency"/>
@@ -4964,6 +4968,12 @@ End If</xsd:documentation>
                                           <xsd:annotation>
                                              <xsd:documentation source="FieldText">Design Efficiency</xsd:documentation>
                                              <xsd:documentation source="CalculationsAndRules">If Fa04_EfficiencyType == ThermalEfficiency use this choice to store user input of design ThermalEfficiency value</xsd:documentation>
+                                          </xsd:annotation>
+                                       </xsd:element>
+                                       <xsd:element name="Fa06_EER" type="hvac:EfficiencyEER">
+                                          <xsd:annotation>
+                                             <xsd:documentation source="FieldText">Design Efficiency</xsd:documentation>
+                                             <xsd:documentation source="CalculationsAndRules">If Fa04_EfficiencyType == EER use this choice to store user input of design EER value</xsd:documentation>
                                           </xsd:annotation>
                                        </xsd:element>
                                        <xsd:element name="Fa06_NotApplicableMessage">
@@ -11215,8 +11225,7 @@ End If</xsd:documentation>
                                        <xsd:element name="Hexhaust02_SystemCount" type="hvac:SystemCount">
                                           <xsd:annotation>
                                              <xsd:documentation source="FieldText">Qty</xsd:documentation>
-                                             <xsd:documentation source="CalculationsAndRules">If Hexhaust07_HeatRecoveryExemptions == NoExemptApply 
-result - H00b_HvacSystemCount;</xsd:documentation>
+                                             <xsd:documentation source="CalculationsAndRules">result - H00b_HvacSystemCount;</xsd:documentation>
                                           </xsd:annotation>
                                        </xsd:element>
                                        <xsd:element name="Hexhaust02_NotApplicableMessage">
