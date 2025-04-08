@@ -4925,6 +4925,27 @@ End If
 End If</xsd:documentation>
                                           </xsd:annotation>
                                        </xsd:element>
+                                       <xsd:element name="Fa05_HeatEfficiencyMinRoomAC_HP" type="hvac:HeatEfficiencyMinRoomAC_HP">
+                                          <xsd:annotation>
+                                             <xsd:documentation source="FieldText">Minimum Efficiency Required per Tables 110.2 / Title 20</xsd:documentation>
+                                             <xsd:documentation source="CalculationsAndRules">If F05_HeatingDesignCapacity GTE 1  And If F02_HvacSystemType == RoomAC_HP for Fa01 
+use this choice based on the following: 
+If F03_RoomAC_HP == RoomACHP_Louvers 
+   If SizeRangeSPV_ACHP == LT8000 or GTE8000AndLT14000 or GTE14000AndLT20000
+      result = 9.8 (EER);
+   Else If SizeRangeSPV_ACHP == GTE20000AndLTE28000 or GTE28000
+      result = 9.3 (EER);
+End If
+
+Else If F03_RoomAC_HP == RoomACHP_NoLouvers 
+   If SizeRangeSPV_ACHP == LT8000 or GTE8000AndLT14000
+      result = 9.3 (EER);
+   Else If SizeRangeSPV_ACHP == GTE14000AndLT20000 or GTE20000AndLTE28000 or GTE28000
+      result = 8.7 (EER);
+End If
+End If</xsd:documentation>
+                                          </xsd:annotation>
+                                       </xsd:element>
                                        <xsd:element name="Fa05_NotApplicableMessage">
                                           <xsd:annotation>
                                              <xsd:documentation source="FieldText">Minimum Efficiency Required per Tables 110.2 / Title 20</xsd:documentation>

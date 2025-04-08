@@ -4626,6 +4626,13 @@
       <xsd:restriction base="dtyp:DecimalNonnegative">
       </xsd:restriction>
    </xsd:simpleType>
+   <xsd:simpleType name="HeatEfficiencyMinRoomAC_HP">
+      <xsd:annotation>
+         <xsd:documentation>  Units: none</xsd:documentation>
+      </xsd:annotation>
+      <xsd:restriction base="dtyp:DecimalNonnegative">
+      </xsd:restriction>
+   </xsd:simpleType>
    <xsd:simpleType name="HeatEfficiencyMinUnitHP">
       <xsd:annotation>
          <xsd:documentation>  Units: none</xsd:documentation>
