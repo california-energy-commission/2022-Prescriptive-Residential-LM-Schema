@@ -9593,7 +9593,7 @@
    <xsd:simpleType name="HeatRecoveryRequirements">
       <xsd:annotation>
          <xsd:appinfo source="displayterm">
-            <dtyp:displayterm value="CoolOnlyRequired">Required for heating cooling design conditions</dtyp:displayterm>
+            <dtyp:displayterm value="CoolOnlyRequired">Required for cooling design conditions</dtyp:displayterm>
             <dtyp:displayterm value="HeatCoolNotRequired">Not Required</dtyp:displayterm>
             <dtyp:displayterm value="HeatCoolRequired">Required for heating and cooling design conditions</dtyp:displayterm>
             <dtyp:displayterm value="HeatOnlyRequired">Required for heating design conditions</dtyp:displayterm>

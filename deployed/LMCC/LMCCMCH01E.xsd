@@ -4563,7 +4563,7 @@ End If
 case UnitaryHeatPumps: case UnitaryHeatPumpsNoElectR:
 If F03_UnitaryHeatPumps == AirCooledGasEngineHP Or If Fa02_SizeRangeUnitaryHeatPumps != LT65000 
 result = COP;
-Else if Fa02_SizeRangeUnitaryHeatPumps == LT65000 And F03_UnitaryHeatPumps === AirCooledPkg1PhaseHP Or AirCooledPkgConstrainedHP Or AirCooledSmallDuctHighVelocityHP Or AirCooledSplit1PhaseHP Or AirCooledSplitConstrainedHP
+Else if Fa02_SizeRangeUnitaryHeatPumps == LT65000 And F03_UnitaryHeatPumps === AirCooledPkg1PhaseHP Or AirCooledPkgConstrainedHP Or AirCooledSmallDuctHighVelocityHP Or AirCooledSplit1PhaseHP Or AirCooledSplitConstrainedHP Or AirCooledSplit3PhaseHP Or AirCooledPkg3PhaseHP
 result = HSPF2 
 Else result = HSPF;  
 End If
@@ -4577,7 +4577,7 @@ result = COP;
 case  VariableRefrigerantFlow 
 If F03_VariableRefrigerantFlow  == AirCooledHP_VRF 
 If Fa02_SizeRangeVariableRefrigerantFlow == LT65000
-result = HSPF; 
+result = HSPF2; 
 Else result = COP;  
 End If
 End If
@@ -4585,7 +4585,7 @@ End If
 case  VariableRefrigerantFlowHeatRecovery 
 If F03VRFHeatRecovery_VariableRefrigerantFlow  == AirCooledHP_VRF 
 If Fa02VRFHeatRecovery_SizeRangeVariableRefrigerantFlow == LT65000
-result = HSPF; 
+result = HSPF2; 
 Else result = COP;  
 End If
 End If
@@ -4599,7 +4599,9 @@ Else result = AFUE;
 End If
  
 case RoomAC_HP: 
-result = EER; 
+If F03_RoomAC_HP == RoomACHP_NoLouvers or RoomACHP_Louvers
+result = HSPF2
+End If
 
 End Switch
 End If</xsd:documentation>
@@ -4613,7 +4615,6 @@ End If</xsd:documentation>
                                                 <xsd:enumeration value="AFUE"/>
                                                 <xsd:enumeration value="CombustionEfficiency"/>
                                                 <xsd:enumeration value="COP"/>
-                                                <xsd:enumeration value="EER"/>
                                                 <xsd:enumeration value="HSPF"/>
                                                 <xsd:enumeration value="HSPF2"/>
                                                 <xsd:enumeration value="ThermalEfficiency"/>
@@ -4725,15 +4726,17 @@ case LT65000:
 If F03_UnitaryHeatPumps == AirCooledPkg1PhaseHP 
 result = 6.7; 
 Else If F03_UnitaryHeatPumps == AirCooledSplit3PhaseHP  
-result = 8.2;  
+result = 7.5;  
 Else If F03_UnitaryHeatPumps ==  AirCooledPkg3PhaseHP  
-result = 8.0;  
-Else If F03_UnitaryHeatPumps == AirCooledSplitConstrainedHP Or AirCooledPkgConstrainedHP 
-result = 6.3;   
+result = 6.7;  
+Else If F03_UnitaryHeatPumps == AirCooledSplitConstrainedHP   
+result = 7.0;  
+Else If F03_UnitaryHeatPumps == AirCooledPkgConstrainedHP 
+result = 6.7;   
 Else If F03_UnitaryHeatPumps == AirCooledSplit1PhaseHP 
 result = 7.5;   
 Else If F03_UnitaryHeatPumps == AirCooledSmallDuctHighVelocityHP 
-result = 6.1;  
+result = 6.9;  
  
 End If
  
@@ -4773,7 +4776,7 @@ use this choice based on the following:
 Switch (F03_VariableRefrigerantFlow ) 
 case: AirCooledHP_VRF 
 If Fa02_SizeRangeVariableRefrigerantFlow == LT65000 
-result =7.7 (HSPF);  
+result =7.5 (HSPF2);  
 Else If Fa02_SizeRangeVariableRefrigerantFlow == GTE65000AndLT135000 
 If Fa03_TemperatureRatingCondition == Fdb47Fwb43 
 result = 3.3 ( COP) 
@@ -4820,7 +4823,7 @@ use this choice based on the following:
 Switch (F03VRFHeatRecovery_VariableRefrigerantFlow ) 
 case: AirCooledHP_VRF 
 If Fa02VRFHeatRecovery_SizeRangeVariableRefrigerantFlow == LT65000 
-result =7.7 (HSPF);  
+result = 7.5 (HSPF2);  
 Else If Fa02VRFHeatRecovery_SizeRangeVariableRefrigerantFlow == GTE65000AndLT135000 
 If Fa03_TemperatureRatingCondition == Fdb47Fwb43 
 result = 3.3 ( COP) 
@@ -4928,21 +4931,10 @@ End If</xsd:documentation>
                                        <xsd:element name="Fa05_HeatEfficiencyMinRoomAC_HP" type="hvac:HeatEfficiencyMinRoomAC_HP">
                                           <xsd:annotation>
                                              <xsd:documentation source="FieldText">Minimum Efficiency Required per Tables 110.2 / Title 20</xsd:documentation>
-                                             <xsd:documentation source="CalculationsAndRules">If F05_HeatingDesignCapacity GTE 1  And If F02_HvacSystemType == RoomAC_HP for Fa01 
-use this choice based on the following: 
-If F03_RoomAC_HP == RoomACHP_Louvers 
-   If Fa02_SizeRangeRoomACHP  == LT20000
-      result = 9.8 (EER);
-   Else If Fa02_SizeRangeRoomACHP  == GTE20000
-      result = 9.3 (EER);
-End If
-
-Else If F03_RoomAC_HP == RoomACHP_NoLouvers 
-   If Fa02_SizeRangeRoomACHP  == LT14000
-      result = 9.3 (EER);
-   Else If Fa02_SizeRangeRoomACHP  == GTE14000
-      result = 8.7 (EER);
-End If
+                                             <xsd:documentation source="CalculationsAndRules">If F05_HeatingDesignCapacity GTE 1  And If F02_HvacSystemType == RoomAC_HP for Fa01  
+   If F03_RoomAC_HP == RoomACHP_Louvers or RoomACHP_NoLouvers 
+      result = 6.7 (HSPF2)
+   End If
 End If</xsd:documentation>
                                           </xsd:annotation>
                                        </xsd:element>
@@ -4995,6 +4987,12 @@ End If</xsd:documentation>
                                           <xsd:annotation>
                                              <xsd:documentation source="FieldText">Design Efficiency</xsd:documentation>
                                              <xsd:documentation source="CalculationsAndRules">If Fa04_EfficiencyType == EER use this choice to store user input of design EER value</xsd:documentation>
+                                          </xsd:annotation>
+                                       </xsd:element>
+                                       <xsd:element name="Fa06_EfficiencyHSPF2" type="hvac:EfficiencyHSPF2">
+                                          <xsd:annotation>
+                                             <xsd:documentation source="FieldText">Design Efficiency</xsd:documentation>
+                                             <xsd:documentation source="CalculationsAndRules">If Fa04_EfficiencyType == HSPF2 use this choice to store user input of design HSPF2 value</xsd:documentation>
                                           </xsd:annotation>
                                        </xsd:element>
                                        <xsd:element name="Fa06_NotApplicableMessage">
@@ -5056,6 +5054,8 @@ If SizeRangeUnitaryCondensersAC == LT65000  And F03_ UnitaryCondensersAC  != Air
 result1 = SEER;  
 Else if SizeRangeUnitaryCondensersAC == LT65000  And F03_ UnitaryCondensersAC  == AirCooledPkg3PhaseAC or AirCooledSplit3PhaseAC  
 user selects from list SEER, SEER2;
+Else if SizeRangeUnitaryCondensersAC == LT65000  And F03_ UnitaryCondensersAC  == AirCooledSmallDuctHighVelocityAC or AirCooledSplitConstrainedAC or AirCooledPkgConstrainedAC or AirCooledPkg1PhaseAC Or AirCooledSplit1PhaseAC or AirCooledPkg3PhaseAC or AirCooledSplit3PhaseAC
+result1 = SEER2;  
 End If
  
 case UnitaryHeatPumps: case UnitaryHeatPumpsNoElectR: 
@@ -5063,24 +5063,22 @@ If F03_UnitaryHeatPumps == GroundSourceHP, GroundWaterSourceHP, GroundWaterSourc
 result1 = EER; 
 Else If F03_UnitaryHeatPumps == AirCooledGasEngineHP 
 result1 = COP; 
-Else If F03_UnitaryHeatPumps == AirCooledSmallDuctHighVelocityHP And If SizeRangeUnitaryHeatPumps == LT65000 
-result1 = SEER; 
 Else If F03_UnitaryHeatPumps == AirCooledSplit3PhaseHP, AirCooledPkg3PhaseHP And If SizeRangeUnitaryHeatPumps == LT65000 
 user selects from list SEER, SEER2;
-Else If F03_UnitaryHeatPumps == AirCooledSplit1PhaseHP, AirCooledPkg1PhaseHP, AirCooledSplitConstrainedHP, AirCooledPkgConstrainedHP And If SizeRangeUnitaryHeatPumps == LT65000
+Else If F03_UnitaryHeatPumps == AirCooledSplit1PhaseHP, AirCooledPkg1PhaseHP, AirCooledSplitConstrainedHP, AirCooledPkgConstrainedHP, AirCooledSmallDuctHighVelocityHP And If SizeRangeUnitaryHeatPumps == LT65000
 result = SEER2
 End If
  
 case VariableRefrigerantFlow: 
 If F03_ VariableRefrigerantFlow == AirConditionerVRF Or AirCooledHP_VRF And  Fa02_SizeRangeVariableRefrigerantFlow == LT65000 
-result1 SEER; 
+result1 SEER2; 
 Else  If F03_ VariableRefrigerantFlow == GroundWaterSourceVRF Or GroundSourceVRF 
 result1 = EER; 
 End If
 
 case VariableRefrigerantFlowHeatRecovery: 
 If F03VRFHeatRecovery_VariableRefrigerantFlow == AirConditionerVRF Or AirCooledHP_VRF And  Fa02VRFHeatRecovery_SizeRangeVariableRefrigerantFlow == LT65000 
-result1 SEER; 
+result1 SEER2; 
 Else  If F03VRFHeatRecovery_VariableRefrigerantFlow == GroundWaterSourceVRF Or GroundSourceVRF 
 result1 = EER; 
 End If
@@ -5486,7 +5484,7 @@ End Switch
 The value is stored in result1, the top displayed cell and the bottom cell is blank.  
  
 If F03_ VariableRefrigerantFlow == AirConditionerVRF Or AirCooledHP_VRF And  Fa02_SizeRangeVariableRefrigerantFlow == LT65000 
-result1 13.0 (SEER);  
+result1 13.4 (SEER2);  
  
 Else  If F03_ VariableRefrigerantFlow == GroundWaterSourceVRF Then 
 If  Fa02_SizeRangeVariableRefrigerantFlow == LT135000 
@@ -5508,7 +5506,7 @@ Else If F02_HvacSystemType == VariableRefrigerantFlowHeatRecovery use this choic
 The value is stored in result1, the top displayed cell and the bottom cell is blank.  
  
 If F03VRFHeatRecovery_VariableRefrigerantFlow == AirConditionerVRF Or AirCooledHP_VRF And  Fa02VRFHeatRecovery_SizeRangeVariableRefrigerantFlow == LT65000 
-result1 12.8 (SEER);  
+result1 13.4 (SEER2); 
  
 Else  If F03VRFHeatRecovery_VariableRefrigerantFlow == GroundWaterSourceVRF Then 
 If  Fa02VRFHeatRecovery_SizeRangeVariableRefrigerantFlow == LT135000 
@@ -5532,19 +5530,22 @@ End If</xsd:documentation>
                                                                <xsd:documentation source="CalculationsAndRules">If F02_HvacSystemType == UnitaryCondensersAC Or UnitaryCondensersAC_NoElectR use this choice. 
 The value is stored in result1, the top displayed cell and the bottom cell is blank. 
  
-If F03_ UnitaryCondensersAC == AirCooledPkg3PhaseAC And SizeRangeUnitaryCondensersAC  == LT65000: 
+If F03_ UnitaryCondensersAC == AirCooledPkg1PhaseAC or AirCooledPkg3PhaseAC And SizeRangeUnitaryCondensersAC  == LT65000: 
    If Fa07_EfficiencyType == SEER
       result1 = 14.0
    Else if Fa07_EfficiencyType == SEER2
       result1 = 13.4
-Else if F03_ UnitaryCondensersAC == AirCooledSplit3PhaseAC And SizeRangeUnitaryCondensersAC  == LT65000: 
+Else if F03_ UnitaryCondensersAC == AirCooledSplit1PhaseAC or AirCooledSplit3PhaseAC And SizeRangeUnitaryCondensersAC  == LT65000: 
    If Fa07_EfficiencyType == SEER
       result1 = 13.0
    Else if Fa07_EfficiencyType == SEER2
       result1 = 13.4
 
-Else if F03_ UnitaryCondensersAC == AirCooledSplitConstrainedAC
-result == 12.0
+Else if F03_ UnitaryCondensersAC == AirCooledSplitConstrainedAC  
+result = 12.7
+
+Else if F03_ UnitaryCondensersAC ==  AirCooledPkgConstrainedAC
+result = 13.9
 End If</xsd:documentation>
                                                             </xsd:annotation>
                                                          </xsd:element>
@@ -5578,6 +5579,14 @@ The value is stored in result1, the top displayed cell and the bottom cell is bl
                                                             <xsd:annotation>
                                                                <xsd:documentation source="FieldText">Design Efficiency</xsd:documentation>
                                                                <xsd:documentation source="CalculationsAndRules">If Fa07_EfficiencyType == SEER use this choice to store user input of design  SEER.  
+ 
+The value is stored in result1, the top displayed cell and the bottom cell is blank.</xsd:documentation>
+                                                            </xsd:annotation>
+                                                         </xsd:element>
+                                                         <xsd:element name="Fa09_EfficiencySEER2" type="hvac:EfficiencySEER2">
+                                                            <xsd:annotation>
+                                                               <xsd:documentation source="FieldText">Design Efficiency</xsd:documentation>
+                                                               <xsd:documentation source="CalculationsAndRules">If Fa07_EfficiencyType == SEER2 use this choice to store user input of design SEER2.  
  
 The value is stored in result1, the top displayed cell and the bottom cell is blank.</xsd:documentation>
                                                             </xsd:annotation>
@@ -5659,8 +5668,9 @@ End If</xsd:documentation>
                                                          <xsd:element name="Fa08_CoolEfficiencyMinFurnaceAC_EERIEER" type="hvac:CoolEfficiencyMinFurnaceAC_EERIEER" minOccurs="2" maxOccurs="2">
                                                             <xsd:annotation>
                                                                <xsd:documentation source="FieldText">Minimum Efficiency Required per Tables 110.2 / Title 20</xsd:documentation>
-                                                               <xsd:documentation source="CalculationsAndRules">If F02_HvacSystemType == FurnaceAC And If Fa07_EfficiencyType result 1 == EER and result2 == IEER, use this choice.  For the following evaluations result1 is the EER value and result2 is the IEER   NOTE these have been adjusted for systems that do not have electric resistance heating
-                                                                  <!-- FIX ME - this should not be used in all furnace+ Ac scenarios. It should be used when efficiency units are not the new SEER2/EER2 units -->Else If Fa02_SizeRangeFurnaceAC == GTE65000CoolLT225000Heat Or GTE65000CoolGTE225000Heat
+                                                               <xsd:documentation source="CalculationsAndRules">If F02_HvacSystemType == FurnaceAC And If Fa07_EfficiencyType result 1 == EER and result2 == IEER, use this choice.  For the following evaluations result1 is the EER value and result2 is the IEER   NOTE these have been adjusted for systems that do not have electric resistance heating 
+ 
+Else If Fa02_SizeRangeFurnaceAC == GTE65000CoolLT225000Heat Or GTE65000CoolGTE225000Heat
 result1 =  11.0 (EER), result2 = 14.6 (IEER) 
 Else If Fa02_SizeRangeFurnaceAC == GTE135000CoolLT225000Heat Or GTE135000CoolGTE225000Heat
 result1 =  10.8 (EER), result2 = 14.0 (IEER) 
@@ -5694,8 +5704,8 @@ End Switch</xsd:documentation>
                                                          <xsd:element name="Fa08_CoolEfficiencyMinFurnaceAC_EER2SEER2" type="hvac:EfficiencySEER2_EER2" minOccurs="2" maxOccurs="2">
                                                             <xsd:annotation>
                                                                <xsd:documentation source="FieldText">Minimum Efficiency Required per Tables 110.2 / Title 20</xsd:documentation>
-                                                               <xsd:documentation source="CalculationsAndRules">If F02_HvacSystemType == FurnaceAC And or UnitaryCondensersAC Or UnitaryCondensersAC_NoElectR And If Fa07_EfficiencyType result 1 == EER2 and result2 = SEER2, use this choice.  For the following evaluations result1 is the EER2 value and result2 is the SEER2:                                                                                                                                   
-If F02_HvacSystemType == FurnaceAC 
+                                                               <xsd:documentation source="CalculationsAndRules">If F02_HvacSystemType == FurnaceAC or UnitaryCondensersAC Or UnitaryCondensersAC_NoElectR And If Fa07_EfficiencyType result 1 == EER2 and result2 = SEER2, use this choice.  For the following evaluations result1 is the EER2 value and result2 is the SEER2:                                                                                                                                   
+If F02_HvacSystemType == FurnaceAC
 Switch (F03_FurnaceAC) 
 case AirCooledSinglePkgAC_CentralFurnaceWeatherized1Phase
 If Fa02_SizeRangeFurnaceAC == LT65000CoolLT225000Heat Or LT65000CoolGTE225000Heat
@@ -5975,7 +5985,7 @@ End if</xsd:documentation>
                                                             <xsd:annotation>
                                                                <xsd:documentation source="FieldText">Minimum Efficiency Required per Tables 110.2 / Title 20</xsd:documentation>
                                                                <xsd:documentation source="CalculationsAndRules">If F02_HvacSystemType == UnitaryCondensersAC Or UnitaryCondensersAC_NoElectR use this choice. For the following evaluations result1 is the EER value and result2 is the SEER:  
-Else If SizeRangeUnitaryCondensersAC ==GTE45000AndLT65000  
+If   SizeRangeUnitaryCondensersAC ==GTE45000AndLT65000  
 result1 = 11.7 (EER) And result 2 =  14.0 (SEER) 
 End If</xsd:documentation>
                                                             </xsd:annotation>
@@ -5994,7 +6004,7 @@ End If</xsd:documentation>
                                                                <xsd:documentation source="CalculationsAndRules">If Fa07_EfficiencyType result 1== EER and  result 2== SEER use this choice to store user input of design  EER  for result1 and SEER for result2</xsd:documentation>
                                                             </xsd:annotation>
                                                          </xsd:element>
-                                                         <xsd:element name="Fa09_EfficiencySEER2_EER2" type="hvac:EfficiencySEER_EER2" minOccurs="2" maxOccurs="2">
+                                                         <xsd:element name="Fa09_EfficiencySEER2_EER2" type="hvac:EfficiencySEER2_EER2" minOccurs="2" maxOccurs="2">
                                                             <xsd:annotation>
                                                                <xsd:documentation source="FieldText">Design Efficiency</xsd:documentation>
                                                                <xsd:documentation source="CalculationsAndRules">If Fa07_EfficiencyType result 1== EER2 and  result 2== SEER2 use this choice to store user input of design  EER2  for result1 and SEER2 for result2</xsd:documentation>
@@ -11332,7 +11342,7 @@ If Hexhaust03_HeatRecoveryHours == LT8000Hrs and Hexhaust07_HeatRecoveryExemptio
 If Hexhaust06_OutdoorAirflowPct LT 20%
 result = HeatCoolNotRequired
 Else If Hexhaust06_OutdoorAirflowPct GTE 20% And LT 30%
-If A02_ClimateZoneNumber  == 3, 4, 5, 6, 7, 8, 9, Or 10
+If A02_ClimateZoneNumber  == 3, 4, 5, 8, 9, Or 10
 result = HeatCoolNotRequired
 Else If A02_ClimateZoneNumber == 1
 If Hexhaust04_AirflowDesignRate LT 15000
@@ -11357,7 +11367,7 @@ End If
 End If
  
 Else If Hexhaust06_OutdoorAirflowPct GTE 30% And LT 40%
-If A02_ClimateZoneNumber  == 3, 4, 5, 6, 7, 8, 9, Or 10
+If A02_ClimateZoneNumber  == 3, 4, 5, 8, 9, Or 10
 result = HeatCoolNotRequired
 Else If A02_ClimateZoneNumber == 1
 If Hexhaust04_AirflowDesignRate LT 13000
@@ -11375,7 +11385,7 @@ End If
 End If
  
 Else If  Hexhaust06_OutdoorAirflowPct GTE 40% And LT 50%
-If A02_ClimateZoneNumber  == 3, 4, 5, 6, 7, 8, Or 9
+If A02_ClimateZoneNumber  == 3, 4, 5, 8, Or 9
 result = HeatCoolNotRequired
 Else If A02_ClimateZoneNumber == 1, 11, 12, 13, 14, 15, Or 16
 If Hexhaust04_AirflowDesignRate LT 10000
@@ -11400,7 +11410,7 @@ End If
  
 End If
 Else If  Hexhaust06_OutdoorAirflowPct GTE 50% And LT 60%
-If A02_ClimateZoneNumber  == 3, 5, 6, 7, 8, Or 9
+If A02_ClimateZoneNumber  == 3, 5, 8, Or 9
 result = HeatCoolNotRequired
 Else If A02_ClimateZoneNumber == 1
 If Hexhaust04_AirflowDesignRate LT 9000
@@ -11439,7 +11449,7 @@ End If
  
 End If
 Else If  Hexhaust06_OutdoorAirflowPct GTE 60% And LT 70% 
-If A02_ClimateZoneNumber  == 3, 5, 6, 7, Or 8
+If A02_ClimateZoneNumber  == 3, 5, Or 8
 result = HeatCoolNotRequired
 Else If A02_ClimateZoneNumber == 1 11, 12, 13, 14, 15, Or 16
 If Hexhaust04_AirflowDesignRate LT 7000
@@ -11471,7 +11481,7 @@ End If
 End If
 
 Else If  Hexhaust06_OutdoorAirflowPct GTE 70% And LT 80% 
-If A02_ClimateZoneNumber  == 3, 5, 6, 7, Or 8
+If A02_ClimateZoneNumber  == 3, 5, Or 8
 result = HeatCoolNotRequired
 Else If A02_ClimateZoneNumber == 1 
 If Hexhaust04_AirflowDesignRate LT 6500
@@ -11516,7 +11526,7 @@ result = HeatCoolRequired
 End If
  
 Else If  Hexhaust06_OutdoorAirflowPct GTE 80% 
-If A02_ClimateZoneNumber  == 3, 5, 6, 7, Or 8
+If A02_ClimateZoneNumber  == 3, 5, Or 8
 result = HeatCoolNotRequired
 Else If A02_ClimateZoneNumber == 1 
 If Hexhaust04_AirflowDesignRate LT 4500
@@ -11560,14 +11570,13 @@ Else
 result = HeatCoolRequired
 End If
 End If
-Else If Hexhaust07_HeatRecoveryExemptions != NoExemptApply                                             
+Else If Hexhaust07_HeatRecoveryExemptions != NoExemptApply                                            
    If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
       result = CoolOnlyRequired
    Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
       result = HeatOnlyRequired
    Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
       result = HeatCoolNotRequired
-End If
 End If</xsd:documentation>
                                           </xsd:annotation>
                                        </xsd:element>
@@ -11579,7 +11588,7 @@ End If</xsd:documentation>
                                              <xsd:documentation source="CalculationsAndRules">Calculated field:  This choice has the logic for Hexhaust03_HeatRecoveryHours == GTE8000Hrs
 If Hexhaust03_HeatRecoveryHours == GTE8000Hrs and Hexhaust07_HeatRecoveryExemptions == NoExemptApply
 If Hexhaust06_OutdoorAirflowPct LT 20%
-If A02_ClimateZoneNumber  == 3, 4, 5, 6, 7, 8, Or 9
+If A02_ClimateZoneNumber  == 3, 4, 5, 8, Or 9
 result = HeatCoolNotRequired
 Else If A02_ClimateZoneNumber == 1,2, 13, 14, 15, Or 16
 If Hexhaust04_AirflowDesignRate LT 10000
@@ -11604,7 +11613,7 @@ End If
 End If
 
 Else If Hexhaust06_OutdoorAirflowPct GTE 20% And LT 30%
-If A02_ClimateZoneNumber  ==  6, 7, 8, Or 9
+If A02_ClimateZoneNumber  ==  8, Or 9
 result = HeatCoolNotRequired
 Else If A02_ClimateZoneNumber == 1 
 If Hexhaust04_AirflowDesignRate LT 2000
@@ -11643,7 +11652,7 @@ End If
 End If
  
 Else If Hexhaust06_OutdoorAirflowPct GTE 30% And LT 40%
-If A02_ClimateZoneNumber  ==  6, 7, Or 8 
+If A02_ClimateZoneNumber  ==  8 
 result = HeatCoolNotRequired
 Else If A02_ClimateZoneNumber == 1
 If Hexhaust04_AirflowDesignRate LT 2000
@@ -11689,7 +11698,7 @@ End If
 End
  
 Else If Hexhaust06_OutdoorAirflowPct GTE 40% And LT 50%
-If A02_ClimateZoneNumber  ==  6, 7, Or 8 
+If A02_ClimateZoneNumber  == 8 
 result = HeatCoolNotRequired
 Else If A02_ClimateZoneNumber == 1,2, 12, 13, 14, 15, Or 16
 If Hexhaust04_AirflowDesignRate LT 2000
@@ -11722,9 +11731,7 @@ End If
 End If
  
 Else If Hexhaust06_OutdoorAirflowPct GTE 50% And LT 60%
-If A02_ClimateZoneNumber  ==  6, Or 7 
-result = HeatCoolNotRequired
-Else If A02_ClimateZoneNumber == 1,2, 12, 13, 14, 15, Or 16
+If A02_ClimateZoneNumber == 1,2, 12, 13, 14, 15, Or 16
 If Hexhaust04_AirflowDesignRate LT 2000
 result = HeatCoolNotRequired
 Else
@@ -11767,9 +11774,7 @@ result = HeatCoolRequired
 End If
  
 Else If Hexhaust06_OutdoorAirflowPct GTE 60% And LT 70%
-If A02_ClimateZoneNumber  ==  6, Or 7 
-result = HeatCoolNotRequired
-Else If A02_ClimateZoneNumber == 1,2, 12, 13, 14, 15, Or 16
+If A02_ClimateZoneNumber == 1,2, 12, 13, 14, 15, Or 16
 If Hexhaust04_AirflowDesignRate LT 2000
 result = HeatCoolNotRequired
 Else
@@ -11805,9 +11810,7 @@ result = HeatCoolRequired
 End If
 
 Else If Hexhaust06_OutdoorAirflowPct GTE 70% And LT 80%
-If A02_ClimateZoneNumber  ==  6, Or 7 
-result = HeatCoolNotRequired
-Else If A02_ClimateZoneNumber == 1,2, 12, 13, 14, 15, Or 16
+If A02_ClimateZoneNumber == 1,2, 12, 13, 14, 15, Or 16
 If Hexhaust04_AirflowDesignRate LT 2000
 result = HeatCoolNotRequired
 Else
@@ -11850,9 +11853,7 @@ result = HeatCoolRequired
 End If
 
 Else If Hexhaust06_OutdoorAirflowPct GTE 80%
-If A02_ClimateZoneNumber  ==  6, Or 7 
-result = HeatCoolNotRequired
-Else If A02_ClimateZoneNumber == 1,2, 12, 13, 14, 15, Or 16
+If A02_ClimateZoneNumber == 1,2, 12, 13, 14, 15, Or 16
 If Hexhaust04_AirflowDesignRate LT 2000
 result = HeatCoolNotRequired
 Else
@@ -11895,14 +11896,13 @@ result = HeatCoolRequired
 End If
  
 End If
-Else If Hexhaust07_HeatRecoveryExemptions != NoExemptApply                                             
+Else If Hexhaust07_HeatRecoveryExemptions != NoExemptApply                                            
    If Hexhaust07_HeatRecoveryExemptions == CZ15HeatingNA
       result = CoolOnlyRequired
    Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
       result = HeatOnlyRequired
    Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
       result = HeatCoolNotRequired
-End If
 End If</xsd:documentation>
                                           </xsd:annotation>
                                        </xsd:element>
