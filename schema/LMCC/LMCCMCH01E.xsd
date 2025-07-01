@@ -10421,7 +10421,7 @@ End If</xsd:documentation>
                                              <dtyp:displayterm value="CZ15HeatingNA">Not Required</dtyp:displayterm>
                                              <dtyp:displayterm value="CZ1CoolingNA">Not Required</dtyp:displayterm>
                                              <dtyp:displayterm value="LabFactoryExhaustNA">Not Required</dtyp:displayterm>
-                                             <dtyp:displayterm value="LT75%AirFlowWithin20FtNA">Not Required</dtyp:displayterm>
+                                             <dtyp:displayterm value="LT75PctAirFlowWithin20FtNA">Not Required</dtyp:displayterm>
                                              <dtyp:displayterm value="OperateLT20HrPerWk">Not Required</dtyp:displayterm>
                                              <dtyp:displayterm value="OutdoorAirCZ16NA">Not Required</dtyp:displayterm>
                                              <dtyp:displayterm value="SpaceTempLT60NA">Not Required</dtyp:displayterm>
@@ -10672,7 +10672,7 @@ Else If Hexhaust07_HeatRecoveryExemptions != NoExemptApply
       result = CoolOnlyRequired
    Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
       result = HeatOnlyRequired
-   Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
+   Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75PctAirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
       result = HeatCoolNotRequired
 End If</xsd:documentation>
                                           </xsd:annotation>
@@ -10996,7 +10996,7 @@ Else If Hexhaust07_HeatRecoveryExemptions != NoExemptApply
       result = CoolOnlyRequired
    Else If Hexhaust07_HeatRecoveryExemptions == CZ1CoolingNA
       result = HeatOnlyRequired
-   Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75%AirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
+   Else If Hexhaust07_HeatRecoveryExemptions == LabFactoryExhaustNA or LT75PctAirFlowWithin20FtNA or OperateLT20HrPerWk or OutdoorAirCZ16NA or SpaceTempLT60NA
       result = HeatCoolNotRequired
 End If</xsd:documentation>
                                           </xsd:annotation>
