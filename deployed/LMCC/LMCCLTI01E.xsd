@@ -394,7 +394,8 @@ End if</xsd:documentation>
                         <xsd:documentation source="AdditionalRequirements"><d:b>EXCEPTION 1</d:b>TO
                                        <d:t24refnolink/>130.1(c)1
                                        <d:b>APPLIES</d:b>:LIGHTING COMPLIES WITH
-                                       <d:b><d:t24refnolink/>130.1(c)5 OR 7</d:b></xsd:documentation>
+                                       <d:b><d:t24refnolink/>130.1(c)5 OR 7</d:b>
+                                    </xsd:documentation>
                         <xsd:documentation source="CalculationsAndRules">If MM130_1c1AB_MeasureApplies == true,
 user input
 Else
@@ -1053,21 +1054,27 @@ End if</xsd:documentation>
                       <xsd:annotation>
                         <xsd:documentation source="FieldText"/>
                         <xsd:documentation source="AdditionalRequirements"><d:tab1/>D.  MUST BE INSTALLED PER MANUFACTURER'S INSTRUCTIONS
-                                       <d:line1/><d:tab1/>E.  NO CONTROL SHALL BYPASS A DIMMER, OCCUPANT SENSOR OR VACANCY SENSOR FUNCTION IF THE CONTROL IS INSTALLED TO COMPLY WITH
+                                       <d:line1/>
+                                       <d:tab1/>E.  NO CONTROL SHALL BYPASS A DIMMER, OCCUPANT SENSOR OR VACANCY SENSOR FUNCTION IF THE CONTROL IS INSTALLED TO COMPLY WITH
                                        <d:t24refnolink/>150.0(k)
-                                       <d:line1/><d:tab1/>F.  LIGHTING CONTROLS MUST COMPLY WITH APPLICABLE REQUIREMENTS OF
+                                       <d:line1/>
+                                       <d:tab1/>F.  LIGHTING CONTROLS MUST COMPLY WITH APPLICABLE REQUIREMENTS OF
                                        <d:t24refnolink/>110.9.
-                                       <d:line1/><d:tab1/>G.  AN ENERGY MANAGEMENT CONTROL SYSTEM (EMCS) MAY BE USED TO COMPLY WITH
+                                       <d:line1/>
+                                       <d:tab1/>G.  AN ENERGY MANAGEMENT CONTROL SYSTEM (EMCS) MAY BE USED TO COMPLY WITH
                                        <d:t24refnolink/>150.0(k) CONTROL REQUIREMENTS IF IT MEETS FUNCTIONALITY OF
                                        <d:t24refnolink/>110.9, INSTALLATION CERTIFICATION REQUIREMENTS OF
                                        <d:t24refnolink/>130.4, EMCS REQUIREMENTS OF
                                        <d:t24refnolink/>130.0(e) AND ALL OTHER REQUIREMENTS OF
                                        <d:t24refnolink/>150.0(k)2
-                                       <d:line1/><d:tab1/>H.  A MULTISCENE PROGRAMMABLE CONTROLLER MAY BE USED TO COMPLY WITH DIMMER REQUIREMENTS IF IT COMPLIES WITH
+                                       <d:line1/>
+                                       <d:tab1/>H.  A MULTISCENE PROGRAMMABLE CONTROLLER MAY BE USED TO COMPLY WITH DIMMER REQUIREMENTS IF IT COMPLIES WITH
                                        <d:t24ref h="110.9"/>AND ALL OTHER APPLICABLE REQUIREMENTS OF
                                        <d:t24refnolink/>150.0(k)2.
-                                       <d:line1/><d:tab1/>I.  AT LEAST ONE LUMINAIRE IN EACH OF THE FOLLOWING SPACES MUST BE CONTROLLED BY A MANUAL-ON OCCUPANCY SENSOR (VACANCY SENSOR): BATHROOMS, GARAGES, LAUNDRY ROOMS, UTILITY ROOMS.
-                                       <d:line1/><d:tab1/>J.  JA8 COMPLIANT LIGHT SOURCES MUST HAVE DIMMERS UNLESS CONTROLLED BY OCCUPANCY OR VACANCY SENSORS</xsd:documentation>
+                                       <d:line1/>
+                                       <d:tab1/>I.  AT LEAST ONE LUMINAIRE IN EACH OF THE FOLLOWING SPACES MUST BE CONTROLLED BY A MANUAL-ON OCCUPANCY SENSOR (VACANCY SENSOR): BATHROOMS, GARAGES, LAUNDRY ROOMS, UTILITY ROOMS.
+                                       <d:line1/>
+                                       <d:tab1/>J.  JA8 COMPLIANT LIGHT SOURCES MUST HAVE DIMMERS UNLESS CONTROLLED BY OCCUPANCY OR VACANCY SENSORS</xsd:documentation>
                         <xsd:documentation source="CalculationsAndRules">If  DUMM150_0k2_MeasureApplies == true, 
 If result == true  FieldText and AdditionalRequirements static text is displayed in the report
 Else If result == false nothing is displayed in the report
