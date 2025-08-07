@@ -1338,7 +1338,7 @@ End If</xsd:documentation>
                                           </xsd:appinfo>
                                         </xsd:annotation>
                                       </xsd:element>
-                                      <xsd:element name="Dry09cc_EfficiencyEER2" type="hvac:EfficiencySCOP">
+                                      <xsd:element name="Dry09cc_EfficiencyEER2" type="hvac:EfficiencyEER2">
                                         <xsd:annotation>
                                           <xsd:documentation source="FieldText">Efficiency</xsd:documentation>
                                           <xsd:documentation source="CalculationsAndRules">If CC-MCH parent and Fa09_EfficiencySEER2_EER2 IsPresent
@@ -1349,7 +1349,7 @@ End If</xsd:documentation>
                                           </xsd:appinfo>
                                         </xsd:annotation>
                                       </xsd:element>
-                                      <xsd:element name="Dry09cc_EfficiencySEER2" type="hvac:EfficiencySCOP">
+                                      <xsd:element name="Dry09cc_EfficiencySEER2" type="hvac:EfficiencySEER2">
                                         <xsd:annotation>
                                           <xsd:documentation source="FieldText">Efficiency</xsd:documentation>
                                           <xsd:documentation source="CalculationsAndRules">If CC-MCH parent and Fa09_EfficiencySEER2_EER2 IsPresent
@@ -1707,6 +1707,7 @@ End If</xsd:documentation>
                                           <xsd:restriction base="hvac:EfficiencyType">
                                             <xsd:enumeration value="IEER"/>
                                             <xsd:enumeration value="SEER"/>
+                                            <xsd:enumeration value="SEER2"/>
                                           </xsd:restriction>
                                         </xsd:simpleType>
                                       </xsd:element>
@@ -1748,6 +1749,7 @@ End If</xsd:documentation>
                                           <xsd:restriction base="hvac:EfficiencyType">
                                             <xsd:enumeration value="IEER"/>
                                             <xsd:enumeration value="SEER"/>
+                                            <xsd:enumeration value="SEER2"/>
                                           </xsd:restriction>
                                         </xsd:simpleType>
                                       </xsd:element>
