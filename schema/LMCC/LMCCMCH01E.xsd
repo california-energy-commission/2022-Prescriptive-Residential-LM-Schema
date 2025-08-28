@@ -11889,7 +11889,7 @@ result = 0.7 x J10_SpaceFloorArea;
 case AutoRepairVent, StorageOccupiableLiquids: 
 result = 1.5 x J10_SpaceFloorArea; 
  
-case BarberShop, CopyPrintRoom, ArenasVent,  LockerAthleticIndustrial,  SportsSpectatorAreaVent, WoodMetalShop: 
+case BarberShop, CopyPrintRoom,  LockerAthleticIndustrial, WoodMetalShop: 
 result = 0.5 x J10_SpaceFloorArea; 
  
 case BeautyNailSalon: 
@@ -11931,7 +11931,7 @@ End If</xsd:documentation>
                                                          <xsd:element name="J14_NotApplicableMessage" >
                                                             <xsd:annotation>
                                                                <xsd:documentation source="FieldText">Required Min CFM</xsd:documentation>
-                                                               <xsd:documentation source="CalculationsAndRules">If  VentilationSpaceFunction != ClassroomArt, AutoRepairVent, BarberShop, BeautyNailSalon, CellWithToiletVent, CopyPrintRoom, DarkRoom, ArenasVent, JanitorRoom, FoodServiceKitchen, KitchenetteVent, SoiledLaundryStorage, LockerAllOthers, LockerAthleticIndustrial, StorageOccupiableLiquids,  ParkingGarageVent, PetShop, ScienceLab, ShowerRoom, ShowerContExhaust, RestroomPrivateContExhaust, RestroomPublicContExhaust, RestroomPrivate, RestroomPublic, SportsSpectatorAreaVent, TrashRecyclingRoom, CollegeLab Or WoodMetalShop
+                                                               <xsd:documentation source="CalculationsAndRules">If  VentilationSpaceFunction != ClassroomArt, AutoRepairVent, BarberShop, BeautyNailSalon, CellWithToiletVent, CopyPrintRoom, DarkRoom, JanitorRoom, FoodServiceKitchen, KitchenetteVent, SoiledLaundryStorage, LockerAllOthers, LockerAthleticIndustrial, StorageOccupiableLiquids,  ParkingGarageVent, PetShop, ScienceLab, ShowerRoom, ShowerContExhaust, RestroomPrivateContExhaust, RestroomPublicContExhaust, RestroomPrivate, RestroomPublic, TrashRecyclingRoom, CollegeLab Or WoodMetalShop
 result = BlankGrayedOut stored in NotApplicableMessage and field is blank and grayed out
 End If</xsd:documentation>
                                                             </xsd:annotation>
@@ -11952,7 +11952,7 @@ End If</xsd:documentation>
                                                          <xsd:element name="J15_NotApplicableMessage" >
                                                             <xsd:annotation>
                                                                <xsd:documentation source="FieldText">Provided per Design CFM</xsd:documentation>
-                                                               <xsd:documentation source="CalculationsAndRules">If  VentilationSpaceFunction != ClassroomArt, AutoRepairVent, BarberShop, BeautyNailSalon, CellWithToiletVent, CopyPrintRoom, DarkRoom, ArenasVent, JanitorRoom, FoodServiceKitchen, KitchenetteVent, SoiledLaundryStorage, LockerAllOthers, LockerAthleticIndustrial, SportsSpectatorAreaVent,  StorageOccupiableLiquids,  ParkingGarageVent, PetShop, ScienceLab, ShowerRoom, ShowerContExhaust, RestroomPrivateContExhaust, RestroomPublicContExhaust, RestroomPrivate, RestroomPublic, TrashRecyclingRoom, CollegeLab Or WoodMetalShop
+                                                               <xsd:documentation source="CalculationsAndRules">If  VentilationSpaceFunction != ClassroomArt, AutoRepairVent, BarberShop, BeautyNailSalon, CellWithToiletVent, CopyPrintRoom, DarkRoom, JanitorRoom, FoodServiceKitchen, KitchenetteVent, SoiledLaundryStorage, LockerAllOthers, LockerAthleticIndustrial,  StorageOccupiableLiquids,  ParkingGarageVent, PetShop, ScienceLab, ShowerRoom, ShowerContExhaust, RestroomPrivateContExhaust, RestroomPublicContExhaust, RestroomPrivate, RestroomPublic, TrashRecyclingRoom, CollegeLab Or WoodMetalShop
 result = BlankGrayedOut stored in NotApplicableMessage and field is blank and grayed out
 End If</xsd:documentation>
                                                             </xsd:annotation>
@@ -13975,8 +13975,10 @@ End If</xsd:documentation>
                         <xsd:documentation source="AdditionalRequirements">NRCA-MCH-10-A Hydronic System Variable Flow Controls</xsd:documentation>
                         <xsd:documentation source="CalculationsAndRules">Calculated field:Boolean values with default result = false; 
  
- If G05_PumpControlVF == HasVariableFlow 
-result = true display term selected Yes radio button
+If G05_PumpControlVF == HasVariableFlow 
+And 
+G02_PumpOperationType == PrimaryChilledWater Or SecondaryChilledWater
+   result = true 
 End If</xsd:documentation>
                      </xsd:annotation>
                   </xsd:element>
@@ -13985,7 +13987,7 @@ End If</xsd:documentation>
                         <xsd:documentation source="FieldText">Systems/Spaces To Be Field Verified</xsd:documentation>
                         <xsd:documentation source="CalculationsAndRules">If Nrca09_RequireNRCAMch10A == true; this field is loaded with systems/spaces that satisfy this condition:
  
-If G05_PumpControlVF == HasVariableFlow  load value in G01_PumpName
+If Nrca09_RequireNRCAMch10A == true  load value in G01_PumpName
 End If</xsd:documentation>
                      </xsd:annotation>
                   </xsd:element>
