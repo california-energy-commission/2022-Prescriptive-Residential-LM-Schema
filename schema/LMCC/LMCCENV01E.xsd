@@ -1274,7 +1274,7 @@ Else If Fmetalb12_ConstructionSpecificationMethod == UFactor
 If Fmetalb14_UfactorJA4Other IsPresent And Fmetalb14_UfactorJA4Other LTE Fmetalb13_InsulationUFactorLimit
 Or field beginning with Fmetalb14_ UfactorJA4 IsPresent is LTE Fmetalb13_InsulationUFactorLimit 
 And
-Fmetalb10_CavityInsulationNR IsPresent Or Fmetalb10_CavityInsulation GTE 10
+Fmetalb10_CavityInsulationNR IsPresent Or Fmetalb10_CavityInsulationOther GTE 10
 Or Fmetalb12_ContinuousInsulationNR IsPresent And == R13ci, R15ci, R19ci, R22ci, R25ci, R32ci Or R38ci  Or Fmetalb12_ContinuousInsulationOther IsPresent And GTE 10
 result = true; Else result = false;
 End If
