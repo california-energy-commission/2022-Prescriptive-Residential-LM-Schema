@@ -12252,6 +12252,19 @@ End If</xsd:documentation>
                         </xsd:sequence>
                      </xsd:complexType>
                   </xsd:element>
+                  <xsd:element name="J28a_CompartmentalizationTest" >
+                                       <xsd:annotation>
+                                          <xsd:documentation source="FieldText">Compartmentalization Test [d:sup]5[/d:sup] </xsd:documentation>
+                                          <xsd:documentation source="CalculationsAndRules">
+If J20a_Status == New and J28_IsVentSystemBalanced == false or BlankGrayedOut
+   result = CompRequired
+Else 
+   result = BlankGrayedOut</xsd:documentation>
+                                       </xsd:annotation>
+                                       <xsd:simpleType>
+                                             <xsd:union memberTypes="comp:CompartmentalizationTest comp:NotApplicableMessage"/>
+                                          </xsd:simpleType>
+                                    </xsd:element>
                   <xsd:choice maxOccurs="1">
                      <xsd:element name="J28_IsVentSystemBalanced" type="comp:IsVentSystemBalanced"  minOccurs="0">
                         <xsd:annotation>
@@ -12345,7 +12358,7 @@ End If</xsd:documentation>
                   <xsd:element name="JFootnoteHiRes3" minOccurs="0">
                      <xsd:annotation>
                         <xsd:documentation source="FieldText"></xsd:documentation>
-                        <xsd:documentation source="AdditionalRequirements">[d:i][d:sup]3[/d:sup] Air filtration requirements apply to the following three system types per [d:t24refnolink/]120.1(c)1A: space conditioning systems utilizing ducts to supply air to occupiable space; supply-only ventilation systems providing outside air to occupiable space; supply side of balanced ventilation systems including heat recovery and energy recovery ventilation systems providing outside air to occupiable space. [/d:i]</xsd:documentation>
+                        <xsd:documentation source="AdditionalRequirements">[d:i][d:sup]3[/d:sup] Air filtration requirements apply to the following three system types per [d:t24refnolink/]160.2(b)1: space conditioning systems utilizing ducts to supply air to occupiable space; supply-only ventilation systems providing outside air to occupiable space; supply side of balanced ventilation systems including heat recovery and energy recovery ventilation systems providing outside air to occupiable space. [/d:i]</xsd:documentation>
                         <xsd:documentation source="CalculationsAndRules">If J01_CalculationsAttached  == false And  If J02b_DwellingUnitsIncluded == true
 this footnote should be displayed
 Else this footnote should NOT be displayed
@@ -13719,7 +13732,7 @@ End If
                   <xsd:element name="NrcaBeginNote1" minOccurs="0">
                      <xsd:annotation>
                         <xsd:documentation source="FieldText"></xsd:documentation>
-                        <xsd:documentation source="AdditionalRequirements">[d:i]Selections have been made based on information provided in previous tables of this document.  If any selection needs to be changed, please explain why in Table E Additional Remarks.  These documents must be provided to the building inspector during construction and can be found online at https://www.energy.ca.gov/title24/2022standards/2022_compliance_documents/LowriseMultifamily_Documents/NRCA/ [/d:i]</xsd:documentation>
+                        <xsd:documentation source="AdditionalRequirements">[d:i]Selections have been made based on information provided in previous tables of this document.  If any selection needs to be changed, please explain why in Table E Additional Remarks.  These documents must be provided to the building inspector during construction and any with "-A" in the form name must be completed through an Acceptance Test Technician Certification Provider (ATTCP). For more information visit: http://www.energy.ca.gov/title24/attcp/providers.html and the drafts can be found online at https://www.energy.ca.gov/programs-and-topics/programs/building-energy-efficiency-standards/2025-building-energy-efficiency-1 [/d:i]</xsd:documentation>
                      </xsd:annotation>
                   </xsd:element>
                   <xsd:element name="Nrca01_RequireNRCAMch02A" type="comp:RequireLMCAMch02A" >
@@ -14546,11 +14559,11 @@ End If</xsd:documentation>
                   <xsd:element name="Lmcv02_RequireLMCVMch24H" type="comp:RequireLMCVMch24H" >
                      <xsd:annotation>
                         <xsd:documentation source="FieldText">Form/Title</xsd:documentation>
-                        <xsd:documentation source="AdditionalRequirements">LMCV-MCH-24 Enclosure Air Leakage Worksheet  [d:i] NOTE: Must be completed by a HERS Rater [/d:i]</xsd:documentation>
+                        <xsd:documentation source="AdditionalRequirements">LMCV-MCH-24-H Enclosure Air Leakage Worksheet  [d:i] NOTE: Must be completed by a HERS Rater [/d:i]</xsd:documentation>
                         <xsd:documentation source="CalculationsAndRules">Calculated field: Boolean value Default result = false.
  
   If A03All_WholeBuildingOccupancy includes LowRiseResidential And B03e_ProjectHasVentilation == true 
-   or J19a_IsVentSystemContinuous ==true 
+   or J19a_IsVentSystemContinuous ==true or Or J28a_CompartmentalizationTest == CompRequired 
     result = true display term selected Yes radio button
 End If</xsd:documentation>
                      </xsd:annotation>
@@ -14646,10 +14659,10 @@ End If</xsd:documentation>
                   <xsd:element name="Lmcv03_RequireLMCVMch27H" type="comp:RequireLMCVMch27H" >
                      <xsd:annotation>
                         <xsd:documentation source="FieldText">Form/Title</xsd:documentation>
-                        <xsd:documentation source="AdditionalRequirements">LMCV-MCH-27 High-rise Residential [d:i] NOTE: Must be completed by a HERS Rater [/d:i]</xsd:documentation>
+                        <xsd:documentation source="AdditionalRequirements">LMCV-MCH-27-H High-rise Residential [d:i] NOTE: Must be completed by a HERS Rater [/d:i]</xsd:documentation>
                         <xsd:documentation source="CalculationsAndRules">Calculated field: Boolean value Default result = false.
  
- If  J26b_BathroomVentIAQ == true 
+ If  J26b_BathroomVentIAQ == true Or J28a_CompartmentalizationTest == CompRequired 
  result = true display term selected Yes radio button
 End If</xsd:documentation>
                      </xsd:annotation>
@@ -14736,7 +14749,7 @@ End If</xsd:documentation>
                   <xsd:element name="Lmcv04_RequireLMCVMch32H" type="comp:RequireLMCVMch32H" >
                      <xsd:annotation>
                         <xsd:documentation source="FieldText">Form/Title</xsd:documentation>
-                        <xsd:documentation source="AdditionalRequirements">LMCV-MCH-32 Local Mechanical Exhaust  [d:i] NOTE: Must be completed by a HERS Rater [/d:i]</xsd:documentation>
+                        <xsd:documentation source="AdditionalRequirements">LMCV-MCH-32-H Local Mechanical Exhaust  [d:i] NOTE: Must be completed by a HERS Rater [/d:i]</xsd:documentation>
                         <xsd:documentation source="CalculationsAndRules">Calculated field: Boolean value Default result = false.
  
  If J26a_BathroomIAQ, J26b_BathroomVentIAQ Or J26c_KitchenHoodRange == true  result = true display term selected Yes radio button
